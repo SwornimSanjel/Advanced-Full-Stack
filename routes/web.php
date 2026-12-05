@@ -9,10 +9,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-
-// =========================
-// GUEST ROUTES
-// =========================
+// Guest routes
 
 Route::middleware('guest')->group(function () {
 
@@ -26,26 +23,23 @@ Route::middleware('guest')->group(function () {
 
 });
 
-
-// =========================
-// PROTECTED ROUTES
-// =========================
+// Protected routes
 
 Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
 
+    // Student routes
 
-    // =========================
-    // STUDENT ROUTES
-    // =========================
+    Route::get('/students/data', [StudentController::class, 'data'])
+        ->name('students.data');
 
     Route::resource("students", StudentController::class);
 
+    // Course routes
 
-    // =========================
-    // COURSE ROUTES
-    // =========================
+    Route::get('/courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
 
     Route::get('/courses', [CourseController::class, 'index']);
 
