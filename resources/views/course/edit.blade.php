@@ -1,135 +1,89 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Course</title>
-</head>
-<body>
+<x-layout title="Edit Course">
 
-<h1>Edit Course</h1>
+    <div class="w-full max-w-2xl mx-auto bg-white border border-gray-200 rounded-lg shadow-sm p-6">
 
-@if($errors->any())
-    <div>
-        <h3>Please fix the following errors:</h3>
+        <h1 class="text-2xl font-bold mb-6">Edit Course</h1>
 
-        <ul>
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
+        <form action="/courses/{{ $course->id }}" method="POST" class="space-y-4">
+            @csrf
+            @method('PUT')
 
-<form action="/courses/{{ $course->id }}" method="POST">
-    @csrf
-    @method('PUT')
+            <x-form-input
+                label="Course Name"
+                name="name"
+                :value="$course->name"
+            />
 
-    <div>
-        <label for="name">Course Name</label>
+            <x-form-textarea
+                label="Description"
+                name="description"
+                :value="$course->description"
+                rows="4"
+            />
 
-        <input
-            type="text"
-            id="name"
-            name="name"
-            value="{{ old('name', $course->name) }}"
-        >
-    </div>
+            <x-form-input
+                label="Duration (weeks)"
+                name="duration"
+                type="number"
+                :value="$course->duration"
+            />
 
-    <br>
+            <x-form-input
+                label="Fee"
+                name="fee"
+                type="number"
+                step="0.01"
+                :value="$course->fee"
+            />
 
-    <div>
-        <label for="description">Description</label>
+            <x-form-select label="Difficulty" name="difficulty">
 
-        <textarea
-            id="description"
-            name="description"
-        >{{ old('description', $course->description) }}</textarea>
-    </div>
+                <option value="Easy" @selected(old('difficulty', $course->difficulty) == 'Easy')>
+                    Easy
+                </option>
 
-    <br>
+                <option value="Medium" @selected(old('difficulty', $course->difficulty) == 'Medium')>
+                    Medium
+                </option>
 
-    <div>
-        <label for="duration">Duration (weeks)</label>
+                <option value="Hard" @selected(old('difficulty', $course->difficulty) == 'Hard')>
+                    Hard
+                </option>
 
-        <input
-            type="number"
-            id="duration"
-            name="duration"
-            value="{{ old('duration', $course->duration) }}"
-        >
-    </div>
+            </x-form-select>
 
-    <br>
+            <div>
+                <label class="flex items-center gap-2">
+                    <input
+                        type="checkbox"
+                        name="is_active"
+                        value="1"
+                        {{ old('is_active', $course->is_active) ? 'checked' : '' }}
+                    >
+                    Active
+                </label>
 
-    <div>
-        <label for="fee">Fee</label>
+                @error('is_active')
+                    <p class="text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-        <input
-            type="number"
-            step="0.01"
-            id="fee"
-            name="fee"
-            value="{{ old('fee', $course->fee) }}"
-        >
-    </div>
+            <div class="flex flex-wrap gap-3 pt-4">
 
-    <br>
+                <button type="submit"
+                    class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 cursor-pointer">
+                    Update Course
+                </button>
 
-    <div>
-        <label for="difficulty">Difficulty</label>
+                <a href="/courses"
+                    class="bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300">
+                    Back to Courses
+                </a>
 
-        <select
-            id="difficulty"
-            name="difficulty"
-        >
-            <option
-                value="Easy"
-                {{ old('difficulty', $course->difficulty) == 'Easy' ? 'selected' : '' }}
-            >
-                Easy
-            </option>
+            </div>
 
-            <option
-                value="Medium"
-                {{ old('difficulty', $course->difficulty) == 'Medium' ? 'selected' : '' }}
-            >
-                Medium
-            </option>
+        </form>
 
-            <option
-                value="Hard"
-                {{ old('difficulty', $course->difficulty) == 'Hard' ? 'selected' : '' }}
-            >
-                Hard
-            </option>
-        </select>
     </div>
 
-    <br>
-
-    <div>
-        <label>
-            <input
-                type="checkbox"
-                name="is_active"
-                value="1"
-                {{ old('is_active', $course->is_active) ? 'checked' : '' }}
-            >
-            Active
-        </label>
-    </div>
-
-    <br>
-
-    <button type="submit">
-        Update Course
-    </button>
-</form>
-
-<br>
-
-<a href="/courses">
-    Back to Courses
-</a>
-
-</body>
-</html>
+</x-layout>

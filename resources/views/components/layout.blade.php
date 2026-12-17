@@ -1,5 +1,5 @@
 @props([
-"title" => "Student Course App"
+    "title" => "Student Course App"
 ])
 
 <!DOCTYPE html>
@@ -9,18 +9,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
+<body class="min-h-screen flex flex-col bg-gray-50">
+
     <x-navbar />
 
-    <div style="width:80%; margin:auto;">
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 py-6 md:px-8">
         {{ $slot }}
-    </div>
+    </main>
 
-    <div>
+    <footer class="bg-gray-100 border-t border-gray-200 text-gray-500 text-center py-4 px-4">
         &copy; Group 4 {{ date("Y") }}
-    </div>
+    </footer>
+
 </body>
 
 </html>

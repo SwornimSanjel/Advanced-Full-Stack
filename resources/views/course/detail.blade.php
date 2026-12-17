@@ -1,60 +1,70 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Course Details</title>
-</head>
-<body>
+<x-layout title="Course Details">
 
-<h1>Course Details</h1>
+    <div class="w-full max-w-3xl mx-auto">
 
-@if(session('success'))
-    <p>{{ session('success') }}</p>
-@endif
+        <h1 class="text-2xl font-bold mb-6">Course Details</h1>
 
-<p>
-    <strong>ID:</strong>
-    {{ $course->id }}
-</p>
+        <x-alert />
 
-<p>
-    <strong>Name:</strong>
-    {{ $course->name }}
-</p>
+        <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
 
-<p>
-    <strong>Description:</strong>
-    {{ $course->description }}
-</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-<p>
-    <strong>Duration:</strong>
-    {{ $course->duration }} weeks
-</p>
+                <div>
+                    <p class="text-sm text-gray-500">ID</p>
+                    <p class="font-medium text-gray-900">{{ $course->id }}</p>
+                </div>
 
-<p>
-    <strong>Fee:</strong>
-    {{ $course->fee }}
-</p>
+                <div>
+                    <p class="text-sm text-gray-500">Name</p>
+                    <p class="font-medium text-gray-900">{{ $course->name }}</p>
+                </div>
 
-<p>
-    <strong>Difficulty:</strong>
-    {{ $course->difficulty }}
-</p>
+                <div>
+                    <p class="text-sm text-gray-500">Duration</p>
+                    <p class="font-medium text-gray-900">{{ $course->duration }} weeks</p>
+                </div>
 
-<p>
-    <strong>Active:</strong>
-    {{ $course->is_active ? 'Yes' : 'No' }}
-</p>
+                <div>
+                    <p class="text-sm text-gray-500">Fee</p>
+                    <p class="font-medium text-gray-900">Rs. {{ $course->fee }}</p>
+                </div>
 
-<a href="/courses/{{ $course->id }}/edit">
-    Edit Course
-</a>
+                <div>
+                    <p class="text-sm text-gray-500">Difficulty</p>
+                    <p class="font-medium text-gray-900">{{ $course->difficulty }}</p>
+                </div>
 
-<br><br>
+                <div>
+                    <p class="text-sm text-gray-500">Active</p>
+                    <p class="font-medium text-gray-900">
+                        {{ $course->is_active ? 'Yes' : 'No' }}
+                    </p>
+                </div>
 
-<a href="/courses">
-    Back to Courses
-</a>
+                <div class="md:col-span-2">
+                    <p class="text-sm text-gray-500">Description</p>
+                    <p class="font-medium text-gray-900">{{ $course->description }}</p>
+                </div>
 
-</body>
-</html>
+            </div>
+
+            <div class="flex flex-wrap gap-3 mt-6">
+
+                <a href="/courses/{{ $course->id }}/edit"
+                    class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                    Edit Course
+                </a>
+
+                <a href="/courses"
+                    class="bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300">
+                    Back to Courses
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</x-layout>

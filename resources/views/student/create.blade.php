@@ -1,30 +1,55 @@
 <x-layout title="Create Student">
-    <h1>Create Student</h1>
 
-    <form action="/students" method="POST">
-        @if ($errors->any())
-        <ul>
-            @foreach($errors->all() as $error)
-            <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-        @endif
-        @csrf()
-        <label>Name:</label>
-        <input name="name" value="{{ old('name') }}" />
-        <br />
-        <label>Email:</label>
-        <input name="email" value="{{ old('email') }}" />
-        <br />
-        <label>Phone:</label>
-        <input name="phone" value="{{ old('phone') }}" />
-        <br />
-        <label>Address:</label>
-        <textarea name="address">{{ old('address') }}</textarea>
-        <br />
-        <label>Date of Age:</label>
-        <input name="date_of_birth" type="date" value="{{ old('date_of_birth') }}" />
-        <br />
-        <button>Submit</button>
-    </form>
+    <div class="w-full max-w-2xl mx-auto bg-white border border-gray-200 rounded-lg shadow-sm p-6">
+
+        <h1 class="text-2xl font-bold mb-6">Create Student</h1>
+
+        <form action="/students" method="POST" class="space-y-4">
+            @csrf
+
+            <x-form-input
+                label="Name"
+                name="name"
+            />
+
+            <x-form-input
+                label="Email"
+                name="email"
+            />
+
+            <x-form-input
+                label="Phone"
+                name="phone"
+            />
+
+            <x-form-textarea
+                label="Address"
+                name="address"
+                rows="3"
+            />
+
+            <x-form-input
+                label="Date of Birth"
+                name="date_of_birth"
+                type="date"
+            />
+
+            <div class="flex flex-wrap gap-3 pt-4">
+
+                <button type="submit"
+                    class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 cursor-pointer">
+                    Submit
+                </button>
+
+                <a href="/students"
+                    class="bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300">
+                    Back to Students
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
 </x-layout>

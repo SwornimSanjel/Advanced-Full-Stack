@@ -1,21 +1,40 @@
-<h1>Login</h1>
+<x-layout title="Login">
 
-<form method="POST" action="{{ url('/login') }}">
-    @csrf
+    <div class="w-full max-w-md mx-auto bg-white border border-gray-200 rounded-lg shadow-sm p-6">
 
-    <label>Email</label>
-    <input type="email" name="email" value="{{ old('email') }}">
-    <br><br>
+        <h1 class="text-2xl font-bold text-center mb-6">Login</h1>
 
-    <label>Password</label>
-    <input type="password" name="password">
-    <br><br>
+        <form method="POST" action="{{ url('/login') }}" class="space-y-4">
+            @csrf
 
-    <button type="submit">Login</button>
-</form>
+            <x-form-input
+                label="Email"
+                name="email"
+                type="email"
+            />
 
-@foreach ($errors->all() as $error)
-    <p style="color: red">{{ $error }}</p>
-@endforeach
+            <x-form-input
+                label="Password"
+                name="password"
+                type="password"
+            />
 
-<a href="{{ url('/register') }}">Create an account</a>
+            <button type="submit"
+                class="w-full bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 cursor-pointer">
+                Login
+            </button>
+
+        </form>
+
+        <p class="text-center text-sm text-gray-600 mt-6">
+            Don't have an account?
+
+            <a href="{{ url('/register') }}"
+                class="text-blue-600 hover:underline">
+                Create an account
+            </a>
+        </p>
+
+    </div>
+
+</x-layout>
